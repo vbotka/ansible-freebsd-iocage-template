@@ -5,7 +5,7 @@
 
 This role is included in the collection [vbotka.freebsd](https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/) as [vbotka.freebsd.iocage_template](https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/role/iocage_template)
 
-[Ansible role.](https://galaxy.ansible.com/ui/standalone/roles/vbotka/freebsd_iocage_template/) FreeBSD. Install, configure, and run iocage.
+[Ansible role.](https://galaxy.ansible.com/ui/standalone/roles/vbotka/freebsd_iocage_template/) FreeBSD. Create and configure iocage templates.
 
 
 ## Requirements
