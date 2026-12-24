@@ -1,42 +1,43 @@
 # freebsd_iocage_template
 
-[![license](https://img.shields.io/badge/license-BSD-red.svg)](https://www.freebsd.org/doc/en/articles/bsdl-gpl/article.html)
+[![license](https://img.shields.io/badge/license-BSD-red.svg)](https://docs.freebsd.org/en/articles/bsdl-gpl/)
 [![GitHub tag](https://img.shields.io/github/v/tag/vbotka/ansible-freebsd-iocage-template)](https://github.com/vbotka/ansible-freebsd-iocage-template/tags)
 
-This role is included in the collection [vbotka.freebsd](https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/) as [vbotka.freebsd.iocage_template](https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/role/iocage_template)
+This role is included in the collection [vbotka.freebsd](https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/) as [vbotka.freebsd.iocage_template](https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/role/iocage_template).
 
-[Ansible role.](https://galaxy.ansible.com/ui/standalone/roles/vbotka/freebsd_iocage_template/) FreeBSD. Create and configure iocage templates.
-
+[Ansible role](https://galaxy.ansible.com/ui/standalone/roles/vbotka/freebsd_iocage_template/) to create and configure iocage templates on FreeBSD.
 
 ## Requirements
 
 Works out of the box in the collection [vbotka.freebsd](https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/).
 
-## Examples
-
-* [522 iocage templates ansible-syslogng-*](https://ansible-collection-freebsd.readthedocs.io/en/latest/examples/522/example.html)
-* [523 iocage template ansible-repos](https://ansible-collection-freebsd.readthedocs.io/en/latest/examples/523/example.html)
-* [527 iocage template ansible-pkg-repo](https://ansible-collection-freebsd.readthedocs.io/en/latest/examples/527/example.html)
-* [524 iocage template ansible-init](https://ansible-collection-freebsd.readthedocs.io/en/latest/examples/524/example.html)
-* [529 iocage template ansible-init](https://ansible-collection-freebsd.readthedocs.io/en/latest/examples/529/example.html)
-
-
 ### Collections
 
-* [ansible.posix](https://github.com/ansible-collections/ansible.posix)
-* [community.general](https://github.com/ansible-collections/community.general)
+- [ansible.posix](https://github.com/ansible-collections/ansible.posix)
+- [community.general](https://github.com/ansible-collections/community.general)
 
 ### Recommended roles
 
-TBD
+- [vbotka.freebsd_iocage](https://galaxy.ansible.com/ui/standalone/roles/vbotka/freebsd_iocage/) to install, configure, and activate `iocage` on the host.
+- [vbotka.freebsd_postinstall](https://galaxy.ansible.com/ui/standalone/roles/vbotka/freebsd_postinstall/) to configure `sysctl.conf`, `loader.conf`, `fstab`, ZFS, etc.
 
 ### Packages
 
-TBD
+Remote hosts:
+
+- FreeBSD package or port `sysutils/iocage` (installed and activated on the host).
+
+## Examples
+
+- [522 iocage templates ansible-syslogng-*](https://ansible-collection-freebsd.readthedocs.io/en/latest/examples/522/example.html)
+- [523 iocage template ansible-repos](https://ansible-collection-freebsd.readthedocs.io/en/latest/examples/523/example.html)
+- [524 iocage template ansible-init](https://ansible-collection-freebsd.readthedocs.io/en/latest/examples/524/example.html)
+- [527 iocage template ansible-pkg-repo](https://ansible-collection-freebsd.readthedocs.io/en/latest/examples/527/example.html)
+- [529 iocage template ansible-init (local repo)](https://ansible-collection-freebsd.readthedocs.io/en/latest/examples/529/example.html)
 
 ## Variables
 
-See the defaults.
+See the defaults:
 
 ```yaml
 fit_debug: false
@@ -48,96 +49,92 @@ fit_template: true
 fit_templates: []
 ```
 
-
 ## Workflow
 
-1) Change shell on the remote host to /bin/sh if necessary
+1. Change the shell on the remote host to `/bin/sh`, if necessary:
 
-```bash
-shell> ansible host -e 'ansible_shell_type=csh' \
-                    -e 'ansible_shell_executable=/bin/csh' \
-                    -a 'sudo pw usermod admin -s /bin/sh'
-```
+   ```bash
+   ansible host -e 'ansible_shell_type=csh' \
+                -e 'ansible_shell_executable=/bin/csh' \
+                -a 'sudo pw usermod admin -s /bin/sh'
+   ```
 
-2) Install the role.
+2. Install the role:
 
-```bash
-shell> ansible-galaxy role install vbotka.freebsd_iocage_template
-```
+   ```bash
+   ansible-galaxy role install vbotka.freebsd_iocage_template
+   ```
 
-Install or update the collections if necessary
+   Install or update the collections, if necessary:
 
-```bash
-shell> ansible-galaxy collection install ansible.posix
-shell> ansible-galaxy collection install community.general
-```
+   ```bash
+   ansible-galaxy collection install ansible.posix
+   ansible-galaxy collection install community.general
+   ```
 
-3) Fit variables to your needs.
+3. Adjust the variables to fit your needs.
 
+4. Create the playbook `iocage_template.yml`:
 
-4) Create playbook and inventory
+   ```yaml
+   - hosts: host
+     roles:
+       - vbotka.freebsd_iocage_template
+   ```
 
-```bash
-shell> cat iocage_template.yml
-- hosts: host
-  roles:
-    - vbotka.freebsd_iocage_template
-```
+   and the inventory file `hosts`:
 
-```bash
-shell> cat hosts
-[host]
-<host-ip-or-fqdn>
-[host:vars]
-ansible_connection=ssh
-ansible_user=admin
-ansible_become=true
-ansible_become_method=sudo
-ansible_python_interpreter=auto_silent
-```
+   ```ini
+   [host]
+   <host-ip-or-fqdn>
 
-5) Install and configure the iocage host
+   [host:vars]
+   ansible_connection=ssh
+   ansible_user=admin
+   ansible_become=true
+   ansible_become_method=sudo
+   ansible_python_interpreter=auto_silent
+   ```
 
-Add `-e fit_debug=true` to see details in the commands below. Some tasks provide
-additional details when you set `-e fit_debug2=true`.
+5. Create and configure iocage templates:
 
-Check syntax of the play
+   Add `-e fit_debug=true` to see details in the commands below. Some tasks
+   provide additional details when you set `-e fit_debug2=true`.
 
-```bash
-shell> ansible-playbook iocage_template.yml --syntax-check
-```
+   Check the syntax of the play:
 
-Display variables
+   ```bash
+   ansible-playbook iocage_template.yml --syntax-check
+   ```
 
-```bash
-shell> ansible-playbook iocage_template.yml -t fit_debug -e fit_debug=true
-```
+   Display variables:
 
-Dry-run the play and display the potential differences
+   ```bash
+   ansible-playbook iocage_template.yml -t fit_debug -e fit_debug=true
+   ```
 
-```bash
-shell> ansible-playbook iocage_template.yml -CD
-```
+   Dry-run the play and display the potential differences:
 
-Run the playbook. The role is idempotent. If you're sure the configuration is correct you
-can run the complete play
+   ```bash
+   ansible-playbook iocage_template.yml -CD
+   ```
 
-```bash
-shell> ansible-playbook iocage_template.yml
-```
+   Run the playbook. The role is idempotent. If you're sure the configuration is
+   correct, you can run the complete play:
 
+   ```bash
+   ansible-playbook iocage_template.yml
+   ```
 
 ## References
 
-- [FreeBSD handbook: Jails](https://docs.freebsd.org/en/books/handbook/jails/)
+- [FreeBSD Handbook: Jails](https://docs.freebsd.org/en/books/handbook/jails/)
 - [iocage - documentation](https://iocage.readthedocs.io/en/latest/)
 - [GitHub: iocage](https://github.com/iocage/iocage)
 
-
 ## License
 
-[![license](https://img.shields.io/badge/license-BSD-red.svg)](https://www.freebsd.org/doc/en/articles/bsdl-gpl/article.html)
-
+[![license](https://img.shields.io/badge/license-BSD-red.svg)](https://docs.freebsd.org/en/articles/bsdl-gpl/)
 
 ## Author Information
 
