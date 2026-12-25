@@ -11,11 +11,13 @@ vbotka.freebsd_iocage_template 1.0 Release Notes
 Release Summary
 ---------------
 
+
 Major Changes
 -------------
 
 Minor Changes
 -------------
+* Update links in README.md
 
 
 1.5.0
